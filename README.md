@@ -29,6 +29,14 @@ python -m http.server 8000
 
 Para probar en el celular hace falta HTTPS; la forma más simple es usar la versión publicada en GitHub Pages.
 
+## Pruebas
+
+La lógica de detección se prueba con señales sintéticas usando el test runner integrado de Node (versión 20 o superior), sin dependencias:
+
+```sh
+node --test
+```
+
 ## Privacidad
 
 - El micrófono se activa solo cuando el usuario lo pide.
