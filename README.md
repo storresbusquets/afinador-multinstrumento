@@ -4,7 +4,7 @@ Afinador musical gratuito, liviano y que funciona sin conexión, pensado para us
 
 Sin publicidad, sin registro, sin suscripciones y sin servidores: el audio del micrófono se procesa íntegramente en el dispositivo y nunca se envía a ningún lado.
 
-> **Estado:** afinador cromático funcionando, instalable y sin conexión. Pruébalo en https://storresbusquets.github.io/afinador-multinstrumento/
+> **Estado:** afinador cromático y por instrumento funcionando, instalable y sin conexión. Pruébalo en https://storresbusquets.github.io/afinador-multinstrumento/
 
 ## Instalar en el celular
 
@@ -15,13 +15,33 @@ Abre la dirección anterior una vez con conexión y luego:
 
 Desde entonces funciona sin internet. Cuando se publica una versión nueva, la app muestra un aviso con el botón *Actualizar*.
 
-## Funcionalidades previstas
+## Funcionalidades
 
-- **Modo cromático:** detecta cualquier nota y muestra nombre, octava, frecuencia en Hz y desviación en cents.
-- **Modo por instrumento:** guitarra (estándar, Drop D, DADGAD), violín, ukelele (estándar y Low G) y charango, con afinaciones editables.
-- **Calibración:** referencia A4 configurable (440 Hz por defecto; 432, 442 o valores personalizados) y tolerancia ajustable en cents.
-- **Indicador de aguja** con respuesta suave: rojo (lejos), amarillo (cerca), verde (afinado).
+- **Modo cromático:** detecta cualquier nota (de Si0 a Mi6) y muestra nombre, octava, frecuencia en Hz y desviación en cents.
+- **Modo por instrumento:** detecta automáticamente qué cuerda se está tocando, o compara con la cuerda elegida.
+- **Indicador de aguja** con respuesta suave: rojo (lejos), amarillo (cerca), verde (afinado, ±5 cents).
+- **Afinaciones editables:** cualquier afinación se puede modificar cuerda por cuerda y se guarda en el dispositivo como «Personalizada».
 - **Offline e instalable:** una vez cargada, funciona sin internet.
+
+### Instrumentos y afinaciones incluidas
+
+| Instrumento | Afinaciones |
+|---|---|
+| Guitarra | Estándar (E A D G B E), Drop D, DADGAD, Medio tono abajo, Open G |
+| Bajo | 4 cuerdas (E A D G), Drop D, 5 cuerdas (B E A D G) |
+| Ukelele | Estándar (G C E A), Low G, Barítono |
+| Charango | Tradicional (G C E A E, con el 3er orden en octavas: Mi4 y Mi5) |
+| Violín | G D A E |
+| Viola | C G D A |
+| Violonchelo | C G D A |
+| Contrabajo | Orquestal (E A D G), Solista (F# B E A) |
+| Mandolina | G D A E |
+| Banjo (5 cuerdas) | Open G (g D G B D) |
+| Cuatro venezolano | A D F# B |
+
+### Próximamente
+
+- **Calibración:** referencia A4 configurable (440 Hz por defecto; 432, 442 o valores personalizados) y tolerancia ajustable en cents.
 
 ## Tecnologías
 

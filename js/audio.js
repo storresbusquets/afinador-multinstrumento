@@ -7,10 +7,11 @@ export function isMicrophoneSupported() {
   return Boolean(globalThis.navigator?.mediaDevices?.getUserMedia && AudioContextClass);
 }
 
-// Bloque de ~85 ms redondeado a potencia de 2: 4096 muestras a 44,1 y 48 kHz.
-// Alcanza para dos períodos de la nota más grave que busca el detector.
+// Bloque de ~170 ms redondeado a potencia de 2: 8192 muestras a 44,1 y 48 kHz.
+// Contiene unos cuatro períodos del Si0 del bajo de 5 cuerdas (30,9 Hz), lo
+// que da lecturas estables en notas graves aun con ruido.
 function pickBufferSize(sampleRate) {
-  return 2 ** Math.ceil(Math.log2(sampleRate * 0.085));
+  return 2 ** Math.ceil(Math.log2(sampleRate * 0.17));
 }
 
 /**

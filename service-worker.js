@@ -5,7 +5,7 @@
 // El navegador solo detecta una versión nueva cuando cambia este archivo; si
 // no se sube, quienes ya la instalaron seguirán usando la anterior.
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const CACHE_PREFIX = 'afinador-';
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 
@@ -18,9 +18,13 @@ const PRECACHE = [
   './css/styles.css',
   './js/app.js',
   './js/audio.js',
+  './js/instrument-panel.js',
+  './js/instruments.js',
   './js/notes.js',
   './js/pwa.js',
+  './js/settings.js',
   './js/tuner.js',
+  './js/pitch/fft.js',
   './js/pitch/yin.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-180.png',

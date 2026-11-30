@@ -52,13 +52,264 @@ body {
   white-space: nowrap;
 }
 
-.mode {
-  margin-left: auto;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Botones comunes */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary-button {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.danger-button {
+  background: transparent;
+  color: var(--off);
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Selector de modo */
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin-top: 0.9rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.mode-switch button {
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
   color: var(--muted);
-  font-size: 0.8rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-switch button[aria-checked='true'] {
+  background: var(--line);
+  color: var(--text);
+}
+
+/* Panel de instrumento */
+
+.instrument-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.instrument-panel[hidden] {
+  display: none;
+}
+
+.instrument-selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+}
+
+.select {
+  min-width: 0;
+}
+
+.select select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.strings {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.string {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.25rem 0.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.15s, background-color 0.15s;
+}
+
+.string-auto {
+  flex: 0 0 auto;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.string-number {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.string-note {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.string[aria-pressed='true'] {
+  background: var(--line);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.string-auto[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.string.is-detected[data-state='off'] {
+  box-shadow: inset 0 0 0 2px var(--off);
+}
+.string.is-detected[data-state='near'] {
+  box-shadow: inset 0 0 0 2px var(--near);
+}
+.string.is-detected[data-state='in-tune'] {
+  background: color-mix(in srgb, var(--in-tune) 20%, var(--surface));
+  box-shadow: inset 0 0 0 2px var(--in-tune);
+}
+
+/* Editor de afinación */
+
+.tuning-editor {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tuning-editor::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.tuning-editor h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.editor-hint {
+  margin: 0.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.editor-strings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: 1fr 3rem 5.5rem 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.editor-string {
+  color: var(--muted);
+}
+
+.editor-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.editor-note strong {
+  font-size: 1.1rem;
+}
+
+.editor-note small {
+  color: var(--muted);
+}
+
+.step {
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.editor-actions .danger-button {
+  margin-right: auto;
+}
+
+.editor-actions [hidden] {
+  display: none;
 }
 
 .mic-indicator {
@@ -248,7 +499,7 @@ body {
   text-align: center;
 }
 
-.meter[data-state='in-tune'] ~ .status {
+.meter[data-state='in-tune'] ~ .status:not(.is-neutral) {
   color: var(--in-tune);
   font-weight: 600;
 }
@@ -298,4 +549,50 @@ body {
   margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+/* Pantallas bajas (iPhone SE y similares): todo más compacto. */
+
+@media (max-height: 720px) {
+  .mode-switch,
+  .instrument-panel {
+    margin-top: 0.6rem;
+  }
+
+  .mode-switch button {
+    min-height: 2.25rem;
+  }
+
+  .instrument-panel {
+    gap: 0.5rem;
+  }
+
+  .string {
+    min-height: 3rem;
+  }
+
+  .display {
+    gap: 0.4rem;
+  }
+
+  .note-name {
+    font-size: clamp(4rem, 22vw, 6rem);
+  }
+
+  .meter {
+    height: 4.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .status {
+    margin-top: 0.25rem;
+  }
+
+  .controls {
+    gap: 0.5rem;
+  }
+
+  .mic-button {
+    min-height: 3.25rem;
+  }
 }

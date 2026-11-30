@@ -30,6 +30,12 @@ export function midiToNoteName(midi) {
   return `${NOTE_NAMES[pitchClass]}${octave}`;
 }
 
+/** Nombre en español de una nota MIDI entera, por ejemplo 40 → "Mi2". */
+export function midiToSpanishName(midi) {
+  const pitchClass = ((midi % 12) + 12) % 12;
+  return `${NOTE_NAMES_ES[pitchClass]}${Math.floor(midi / 12) - 1}`;
+}
+
 const NOTE_PATTERN = /^([A-G])([#b]?)(-?\d+)$/;
 const NATURAL_OFFSETS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
