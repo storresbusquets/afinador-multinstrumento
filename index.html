@@ -7,7 +7,13 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Afinador musical gratuito y sin conexión. El audio se procesa en el dispositivo." />
     <title>Afinador Universal</title>
+    <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Afinador" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="js/app.js"></script>
   </head>
@@ -17,6 +23,11 @@
         <h1>Afinador Universal</h1>
         <span class="mode">Cromático</span>
       </header>
+
+      <div id="update-banner" class="update-banner" role="status" hidden>
+        <span>Hay una versión nueva</span>
+        <button id="update-button" type="button">Actualizar</button>
+      </div>
 
       <section class="display" aria-label="Lectura del afinador">
         <div class="note" aria-label="Nota detectada">

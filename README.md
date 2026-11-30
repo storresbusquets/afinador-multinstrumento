@@ -4,7 +4,16 @@ Afinador musical gratuito, liviano y que funciona sin conexión, pensado para us
 
 Sin publicidad, sin registro, sin suscripciones y sin servidores: el audio del micrófono se procesa íntegramente en el dispositivo y nunca se envía a ningún lado.
 
-> **Estado:** prototipo de afinador cromático funcionando (Etapa 1). Pruébalo en https://storresbusquets.github.io/afinador-multinstrumento/
+> **Estado:** afinador cromático funcionando, instalable y sin conexión. Pruébalo en https://storresbusquets.github.io/afinador-multinstrumento/
+
+## Instalar en el celular
+
+Abre la dirección anterior una vez con conexión y luego:
+
+- **Android (Chrome):** menú ⋮ → *Instalar aplicación* (o *Agregar a la pantalla principal*).
+- **iPhone (Safari):** botón *Compartir* → *Agregar a inicio*.
+
+Desde entonces funciona sin internet. Cuando se publica una versión nueva, la app muestra un aviso con el botón *Actualizar*.
 
 ## Funcionalidades previstas
 
@@ -28,6 +37,10 @@ python -m http.server 8000
 ```
 
 Para probar en el celular hace falta HTTPS; la forma más simple es usar la versión publicada en GitHub Pages.
+
+En `localhost` el Service Worker queda desactivado para no ver archivos viejos de la caché mientras se programa. Para probar el modo offline en local, abre `http://localhost:8000/?sw`.
+
+**Al publicar cambios** hay que subir `VERSION` en [service-worker.js](service-worker.js); si no, quienes tienen la app instalada seguirán con la versión anterior.
 
 ## Pruebas
 

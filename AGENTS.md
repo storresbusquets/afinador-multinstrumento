@@ -10,7 +10,9 @@ Las especificaciones completas del proyecto están en `PROJECT_CONTEXT.md`. Lée
 - Trabajar de forma incremental: una etapa a la vez (ver sección 13 de `PROJECT_CONTEXT.md`).
 - Priorizar la precisión y estabilidad del detector por encima de la velocidad de actualización.
 - No eliminar funcionalidades que ya funcionan sin justificarlo.
-- Al agregar un archivo nuevo a la app, agregarlo también a la lista de precarga del Service Worker y subir su versión de caché.
+- En cada cambio a la app (HTML, CSS, JS, íconos, manifest), subir `VERSION` en `service-worker.js`. Sin eso, las instalaciones existentes no se actualizan.
+- Al agregar un archivo nuevo a la app, agregarlo también a `PRECACHE` en `service-worker.js` (`tests/pwa.test.js` lo verifica).
+- En `localhost` el Service Worker no se registra; para probar el modo offline en local, usar `?sw` en la URL.
 
 ## Estructura del código
 

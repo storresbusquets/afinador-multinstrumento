@@ -4,6 +4,7 @@
 import { describeMicrophoneError, isMicrophoneSupported, startMicrophone } from './audio.js';
 import { DEFAULT_A4 } from './notes.js';
 import { createYinDetector, rms } from './pitch/yin.js';
+import { registerServiceWorker } from './pwa.js';
 import { TRACKER_DEFAULTS, createPitchTracker } from './tuner.js';
 
 // Cada cuánto se analiza el audio. La aguja se anima a la frecuencia de la
@@ -202,3 +203,4 @@ document.addEventListener('visibilitychange', () => {
 
 setText(ui.reference, String(a4));
 setStatus(STATUS_TEXT.idle);
+registerServiceWorker();
