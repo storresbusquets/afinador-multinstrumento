@@ -227,7 +227,7 @@ select:focus-visible {
 
 /* Editor de afinación */
 
-.tuning-editor {
+.dialog {
   width: min(28rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 1.25rem;
@@ -237,11 +237,11 @@ select:focus-visible {
   color: var(--text);
 }
 
-.tuning-editor::backdrop {
+.dialog::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
 
-.tuning-editor h2 {
+.dialog h2 {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -297,19 +297,127 @@ select:focus-visible {
   cursor: pointer;
 }
 
-.editor-actions {
+.dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
   margin-top: 1rem;
 }
 
-.editor-actions .danger-button {
+.dialog-actions .danger-button,
+.dialog-actions .text-button {
   margin-right: auto;
 }
 
-.editor-actions [hidden] {
+.dialog-actions [hidden] {
   display: none;
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Calibración */
+
+.setting {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.setting legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr 3.25rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper-value input {
+  width: 5.5ch;
+  padding: 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.stepper-value input:invalid {
+  box-shadow: inset 0 0 0 2px var(--off);
+}
+
+.chips {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.chips button {
+  flex: 1;
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chips button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-weight: 600;
+}
+
+.setting-hint {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--accent);
+}
+
+.text-button {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
 }
 
 .mic-indicator {
@@ -545,10 +653,18 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-.reference {
-  margin: 0;
+.calibration-button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
   color: var(--muted);
+  font: inherit;
   font-size: 0.85rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 
 /* Pantallas bajas (iPhone SE y similares): todo más compacto. */

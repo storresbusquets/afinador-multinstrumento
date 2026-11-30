@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_SETTINGS, loadSettings, sanitizeSettings, saveSettings } from '../js/settings.js';
+import {
+  DEFAULT_SETTINGS,
+  loadSettings,
+  normalizeA4,
+  normalizeTolerance,
+  sanitizeSettings,
+  saveSettings,
+} from '../js/settings.js';
 
 function memoryStorage(initial = {}) {
   const data = { ...initial };
@@ -24,9 +31,39 @@ test('guarda y recupera', () => {
     instrumentId: 'charango',
     tuningId: 'custom',
     customTunings: { charango: ['A4', 'D5', ['F#4', 'F#5'], 'B4', 'F#5'] },
+    a4: 441.5,
+    tolerance: 3,
+    referenceTone: false,
   };
   saveSettings(settings, storage);
   assert.deepEqual(loadSettings(storage), settings);
+});
+
+test('preferencias guardadas por una versión anterior reciben la calibración por defecto', () => {
+  const old = sanitizeSettings({ mode: 'instrument', instrumentId: 'violin', tuningId: 'standard', customTunings: {} });
+  assert.equal(old.a4, 440);
+  assert.equal(old.tolerance, 5);
+  assert.equal(old.referenceTone, true);
+  assert.equal(old.instrumentId, 'violin');
+});
+
+test('calibración: valida y redondea A4 y la tolerancia', () => {
+  assert.equal(normalizeA4(432), 432);
+  assert.equal(normalizeA4('441,56'), 441.6);
+  assert.equal(normalizeA4(' 442.0 '), 442);
+  assert.equal(normalizeA4(399.9), null);
+  assert.equal(normalizeA4(480.1), null);
+  assert.equal(normalizeA4('abc'), null);
+  assert.equal(normalizeA4(''), null);
+  assert.equal(normalizeTolerance(5), 5);
+  assert.equal(normalizeTolerance(2.6), 3);
+  assert.equal(normalizeTolerance(0), null);
+  assert.equal(normalizeTolerance(21), null);
+
+  const bad = sanitizeSettings({ a4: 1000, tolerance: -3, referenceTone: 'sí' });
+  assert.equal(bad.a4, 440);
+  assert.equal(bad.tolerance, 5);
+  assert.equal(bad.referenceTone, true);
 });
 
 test('datos dañados o viejos no rompen la app', () => {

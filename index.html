@@ -74,17 +74,66 @@
       <footer class="controls">
         <span class="mic-indicator" aria-hidden="true">Micrófono activo</span>
         <button id="mic-button" class="mic-button" type="button" aria-pressed="false">Activar micrófono</button>
-        <p class="reference">Referencia: A4 = <span id="reference">440</span> Hz</p>
+        <button id="calibration-button" class="calibration-button" type="button" aria-haspopup="dialog">
+          Calibración: A4 = <span id="reference">440</span> Hz · ±<span id="tolerance">5</span> cents
+        </button>
         <noscript><p class="status is-error">El afinador necesita JavaScript.</p></noscript>
       </footer>
     </main>
 
-    <dialog id="tuning-editor" class="tuning-editor" aria-labelledby="editor-title">
+    <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Calibración</h2>
+
+        <fieldset class="setting">
+          <legend>Frecuencia de referencia (La4)</legend>
+          <div class="stepper">
+            <button id="a4-down" class="step" type="button" aria-label="Bajar 1 Hz">−</button>
+            <label class="stepper-value">
+              <span class="visually-hidden">La4 en hercios</span>
+              <input id="a4-input" type="text" inputmode="decimal" autocomplete="off" />
+              <span aria-hidden="true">Hz</span>
+            </label>
+            <button id="a4-up" class="step" type="button" aria-label="Subir 1 Hz">+</button>
+          </div>
+          <div id="a4-presets" class="chips" role="group" aria-label="Valores habituales">
+            <button type="button" data-a4="415">415</button>
+            <button type="button" data-a4="432">432</button>
+            <button type="button" data-a4="440">440</button>
+            <button type="button" data-a4="442">442</button>
+            <button type="button" data-a4="443">443</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="setting">
+          <legend>Tolerancia de afinación</legend>
+          <div class="stepper">
+            <button id="tolerance-down" class="step" type="button" aria-label="Menos tolerancia">−</button>
+            <output id="tolerance-output" class="stepper-value" aria-live="polite">±5 cents</output>
+            <button id="tolerance-up" class="step" type="button" aria-label="Más tolerancia">+</button>
+          </div>
+          <p id="tolerance-hint" class="setting-hint"></p>
+        </fieldset>
+
+        <label class="toggle">
+          <input id="reference-tone" type="checkbox" />
+          <span>Escuchar la nota al tocar una cuerda</span>
+        </label>
+
+        <div class="dialog-actions">
+          <button id="settings-reset" class="text-button" type="button">Restablecer</button>
+          <button class="secondary-button" value="cancel">Cancelar</button>
+          <button class="primary-button" value="save">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="tuning-editor" class="dialog" aria-labelledby="editor-title">
       <form method="dialog">
         <h2 id="editor-title">Editar afinación</h2>
         <p class="editor-hint">Sube o baja cada cuerda por semitonos. Se guarda en este dispositivo como «Personalizada».</p>
         <ol id="editor-strings" class="editor-strings"></ol>
-        <div class="editor-actions">
+        <div class="dialog-actions">
           <button id="editor-delete" class="danger-button" value="delete" hidden>Eliminar</button>
           <button class="secondary-button" value="cancel">Cancelar</button>
           <button class="primary-button" value="save">Guardar</button>

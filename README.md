@@ -19,7 +19,9 @@ Desde entonces funciona sin internet. Cuando se publica una versión nueva, la a
 
 - **Modo cromático:** detecta cualquier nota (de Si0 a Mi6) y muestra nombre, octava, frecuencia en Hz y desviación en cents.
 - **Modo por instrumento:** detecta automáticamente qué cuerda se está tocando, o compara con la cuerda elegida.
-- **Indicador de aguja** con respuesta suave: rojo (lejos), amarillo (cerca), verde (afinado, ±5 cents).
+- **Nota de referencia:** al tocar el botón de una cuerda suena su nota (en el charango, el 3er orden suena en sus dos octavas). Mientras suena, el afinador no escucha el micrófono. Se puede desactivar.
+- **Indicador de aguja** con respuesta suave: rojo (lejos), amarillo (cerca), verde (afinado).
+- **Calibración:** referencia A4 configurable (440 Hz por defecto; atajos 415, 432, 442 y 443, o cualquier valor entre 400 y 480 Hz con decimales) y tolerancia de afinado de ±1 a ±20 cents.
 - **Afinaciones editables:** cualquier afinación se puede modificar cuerda por cuerda y se guarda en el dispositivo como «Personalizada».
 - **Offline e instalable:** una vez cargada, funciona sin internet.
 
@@ -38,10 +40,6 @@ Desde entonces funciona sin internet. Cuando se publica una versión nueva, la a
 | Mandolina | G D A E |
 | Banjo (5 cuerdas) | Open G (g D G B D) |
 | Cuatro venezolano | A D F# B |
-
-### Próximamente
-
-- **Calibración:** referencia A4 configurable (440 Hz por defecto; 432, 442 o valores personalizados) y tolerancia ajustable en cents.
 
 ## Tecnologías
 

@@ -24,9 +24,10 @@ function element(tag, properties = {}, children = []) {
 /**
  * @param elements  Nodos del DOM del panel y del editor.
  * @param settings  Preferencias (el panel las modifica directamente).
- * @param onChange  Se llama cuando cambia algo que hay que guardar o redibujar.
+ * @param handlers.onChange         Cambió algo que hay que guardar o redibujar.
+ * @param handlers.onStringPressed  Se tocó una cuerda (índice) o "Auto" (null).
  */
-export function createInstrumentPanel(elements, settings, onChange) {
+export function createInstrumentPanel(elements, settings, { onChange, onStringPressed }) {
   const {
     instrumentSelect,
     tuningSelect,
@@ -115,11 +116,11 @@ export function createInstrumentPanel(elements, settings, onChange) {
   stringsGroup.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-index]');
     if (!button) return;
-    const index = button.dataset.index === 'auto' ? null : Number(button.dataset.index);
-    // Tocar la cuerda ya elegida vuelve al modo automático.
-    selectedIndex = index === selectedIndex ? null : index;
+    // Tocar una cuerda la elige (y la app la hace sonar); tocarla otra vez
+    // repite el sonido. "Auto" vuelve a detectar la cuerda sola.
+    selectedIndex = button.dataset.index === 'auto' ? null : Number(button.dataset.index);
     updatePressed();
-    onChange();
+    onStringPressed(selectedIndex);
   });
 
   // Editor de afinación ---------------------------------------------------
