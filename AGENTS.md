@@ -34,7 +34,7 @@ Basado en las skills frontend-design (Anthropic), Web Interface Guidelines (Verc
 - Contraste mínimo: 4,5:1 para el texto y 3:1 para bordes de controles e indicadores.
 - Tipografía única: Atkinson Hyperlegible Next, guardada en `assets/fonts/` (licencia OFL). No cargar fuentes de otros sitios.
 - No unir datos con "·" ni con "—". Usar espacio o elementos separados.
-- Números con `Intl.NumberFormat('es')` (coma decimal) y espacio fijo (` `) antes de las unidades.
+- Números con `Intl.NumberFormat('es')` (coma decimal) y espacio fijo antes de las unidades (`\u00a0` en JavaScript, `&nbsp;` en HTML).
 - Los nombres de notas llevan `translate="no"`, para que el traductor del navegador no convierta "Si" o "Sol" en otras palabras.
-- Animar solo `transform` y `opacity`, nunca `transition: all`. Respetar `prefers-reduced-motion`.
+- Para mover, girar o hacer aparecer algo, animar solo `transform` y `opacity`. Los cambios de color de estado pueden tener una transición corta (150 ms). Nunca `transition: all`. Respetar `prefers-reduced-motion`.
 - Comprobar siempre que todo entre sin desplazarse en una pantalla de 375×667 (iPhone SE).
