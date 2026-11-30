@@ -28,7 +28,7 @@ Las especificaciones completas del proyecto están en `PROJECT_CONTEXT.md`. Lée
 
 ## Diseño (Etapa 3)
 
-Basado en las skills frontend-design (Anthropic), Web Interface Guidelines (Vercel) e Impeccable. Al tocar la interfaz:
+Basado en las skills frontend-design (Anthropic), Web Interface Guidelines (Vercel), Impeccable, interface-design, las de Emil Kowalski, taste-skill y UI/UX Pro Max. Al tocar la interfaz:
 
 - El color vivo (rojo, ámbar, verde) se reserva para el estado de afinación. Para todo lo demás, usar los tokens de `css/styles.css` (ébano, hueso, gris). No agregar colores sueltos.
 - Contraste mínimo: 4,5:1 para el texto y 3:1 para bordes de controles e indicadores.
@@ -38,3 +38,8 @@ Basado en las skills frontend-design (Anthropic), Web Interface Guidelines (Verc
 - Los nombres de notas llevan `translate="no"`, para que el traductor del navegador no convierta "Si" o "Sol" en otras palabras.
 - Para mover, girar o hacer aparecer algo, animar solo `transform` y `opacity`. Los cambios de color de estado pueden tener una transición corta (150 ms). Nunca `transition: all`. Respetar `prefers-reduced-motion`.
 - Comprobar siempre que todo entre sin desplazarse en una pantalla de 375×667 (iPhone SE).
+- Usar las escalas de `css/styles.css`: espaciado `--space-*` (múltiplos de 4 px) y tipografía `--text-*` (escala 1,25). Ningún texto por debajo de 13 px.
+- Áreas táctiles de al menos 44 px de alto (40 px en pantallas bajas) y 8 px de separación entre controles vecinos.
+- Todo botón responde al presionarlo con `scale(0.97)` (0.98 en el botón principal), 160 ms, curva `--ease-out`. Los efectos de "hover" van dentro de `@media (hover: hover) and (pointer: fine)`.
+- Profundidad solo con bordes y cambios de superficie: sin sombras proyectadas.
+- La aguja del cuadrante no lleva transición CSS: se gira desde JavaScript en cada cuadro.

@@ -5,6 +5,10 @@
  * vienen del instrumento (ébano del diapasón, hueso de la cejuela) y el
  * color vivo se reserva para lo único que importa: el estado de afinación
  * (rojo lejos, ámbar cerca, verde afinado). Todo lo demás queda sobrio.
+ *
+ * Sistema: espaciado en múltiplos de 4 px, tipografía en escala 1,25 con
+ * mínimo de 13 px, áreas táctiles de 44 px y profundidad solo con bordes y
+ * cambios de superficie (sin sombras).
  */
 
 @font-face {
@@ -23,12 +27,31 @@
   --surface: oklch(0.215 0.014 55);
   --raised: oklch(0.27 0.016 55);
   --line: oklch(0.34 0.016 60);
-  --edge: oklch(0.53 0.02 65); /* bordes de controles: ≥ 3:1 sobre el fondo */
+  --edge: oklch(0.53 0.02 65); /* bordes de controles: ≥ 3:1 sobre fondo y superficie */
   --text: oklch(0.95 0.012 85); /* hueso */
   --muted: oklch(0.74 0.02 75);
   --off: oklch(0.68 0.17 28);
   --near: oklch(0.84 0.14 85);
   --in-tune: oklch(0.79 0.17 150);
+
+  /* Espaciado (múltiplos de 4 px). */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+
+  /* Tipografía (escala 1,25; nada por debajo de 13 px). */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-base: 1rem; /* 16 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5625rem; /* 25 */
+  --text-2xl: 2.4375rem; /* 39 */
+
+  /* Alturas táctiles. */
+  --target: 2.75rem; /* 44 */
+  --target-compact: 2.5rem; /* 40: mínimo en pantallas bajas */
 
   /* Radios según jerarquía: hojas > botón principal > controles > fichas. */
   --radius-sheet: 18px;
@@ -37,7 +60,10 @@
   --radius-chip: 8px;
 
   --font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Curvas: salida para lo que aparece o responde; ida y vuelta para lo
+     que se desplaza en pantalla. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   color-scheme: dark;
   accent-color: var(--text);
@@ -55,10 +81,12 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 100%;
-  line-height: 1.45;
+  line-height: 1.5;
   /* Texto claro sobre oscuro: un poco más de interletra. */
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
+  /* Sin el resaltado gris de los navegadores móviles: cada botón tiene
+     su propio estado al presionarlo. */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -78,6 +106,10 @@ input {
 
 button {
   cursor: pointer;
+  /* Mantener presionado un botón no debe seleccionar texto ni abrir el menú del teléfono. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 button:disabled {
@@ -106,16 +138,59 @@ button:disabled {
   min-height: 100dvh;
   max-width: 30rem;
   margin: 0 auto;
-  padding: max(0.9rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-5), env(safe-area-inset-right))
+    max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-5), env(safe-area-inset-left));
 }
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+/* Respuesta al tocar -------------------------------------------------------- */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.text-button,
+.mode-switch button,
+.string,
+.chips button,
+.step,
+.mic-button,
+.calibration-button,
+.update-banner button {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Encoger un poco al presionar confirma el toque sin mover nada alrededor. */
+  :is(
+      .primary-button,
+      .secondary-button,
+      .danger-button,
+      .text-button,
+      .mode-switch button,
+      .string,
+      .chips button,
+      .step,
+      .calibration-button,
+      .update-banner button
+    ):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* El botón principal es ancho: encoge menos para no exagerar. */
+  .mic-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
 /* Botones comunes --------------------------------------------------------- */
@@ -124,12 +199,11 @@ button:disabled {
 .secondary-button,
 .danger-button,
 .text-button {
-  min-height: 2.75rem;
-  padding: 0 1rem;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-control);
   font-weight: 600;
-  transition: background-color 150ms, color 150ms;
 }
 
 .primary-button {
@@ -148,13 +222,14 @@ button:disabled {
 }
 
 .text-button {
-  padding: 0 0.5rem;
+  padding: 0 var(--space-2);
   background: transparent;
   color: var(--muted);
   font-weight: 400;
 }
 
-@media (hover: hover) {
+/* El "hover" solo con ratón: en pantallas táctiles queda pegado. */
+@media (hover: hover) and (pointer: fine) {
   .secondary-button:hover,
   .step:hover:not(:disabled),
   .chips button:hover,
@@ -165,7 +240,8 @@ button:disabled {
     background: oklch(1 0 0);
   }
   .text-button:hover,
-  .calibration-button:hover {
+  .calibration-button:hover,
+  .mode-switch button:hover {
     color: var(--text);
   }
 }
@@ -173,27 +249,46 @@ button:disabled {
 /* Selector de modo ---------------------------------------------------------- */
 
 .mode-switch {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin-top: 0.85rem;
-  padding: 4px;
-  border-radius: calc(var(--radius-control) + 4px);
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding: var(--space-1);
+  /* Radio concéntrico: el exterior es el interior más el relleno. */
+  border-radius: calc(var(--radius-control) + var(--space-1));
   background: var(--surface);
 }
 
+/* Fondo de la opción elegida: se desliza para mostrar qué cambió. */
+.mode-switch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: var(--space-1);
+  bottom: var(--space-1);
+  left: var(--space-1);
+  width: calc((100% - 3 * var(--space-1)) / 2);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  transition: transform 240ms var(--ease-in-out);
+}
+
+.app[data-mode='instrument'] .mode-switch::before {
+  transform: translateX(calc(100% + var(--space-1)));
+}
+
 .mode-switch button {
-  min-height: 2.5rem;
+  min-height: var(--target);
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--muted);
   font-weight: 600;
-  transition: background-color 150ms, color 150ms;
 }
 
 .mode-switch button[aria-checked='true'] {
-  background: var(--raised);
   color: var(--text);
 }
 
@@ -203,9 +298,9 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.85rem;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--edge);
@@ -216,8 +311,8 @@ button:disabled {
 }
 
 .update-banner button {
-  min-height: 2.5rem;
-  padding: 0 1rem;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-chip);
   background: var(--text);
@@ -230,8 +325,8 @@ button:disabled {
 .instrument-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-top: 0.85rem;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
 }
 
 .instrument-panel[hidden] {
@@ -241,13 +336,13 @@ button:disabled {
 .instrument-selectors {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .select select {
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0 0.6rem;
+  min-height: var(--target);
+  padding: 0 var(--space-3);
   border: 0;
   border-radius: var(--radius-control);
   /* Fondo y color explícitos: el modo oscuro de Windows los ignora si no. */
@@ -257,44 +352,44 @@ button:disabled {
   text-overflow: ellipsis;
 }
 
+/* 8 px entre cuerdas: separación mínima entre áreas táctiles. */
 .strings {
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-2);
 }
 
 .string {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 3.4rem;
+  min-height: 3.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem 0.1rem;
+  padding: var(--space-1) 0;
   border: 0;
   border-radius: var(--radius-chip);
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
-  transition: background-color 150ms, box-shadow 150ms;
 }
 
 .string-auto {
   flex: 0 0 auto;
-  padding: 0 0.7rem;
+  padding: 0 var(--space-3);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .string-number {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
 .string-note {
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -325,12 +420,12 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 0;
+  padding: var(--space-3) 0;
 }
 
 .app[data-held='true'] .display {
   opacity: 0.55;
-  transition: opacity 300ms;
+  transition: opacity 300ms ease;
 }
 
 /* Cuadrante */
@@ -370,7 +465,7 @@ button:disabled {
   stroke-width: 7;
   stroke-linecap: round;
   opacity: 0.35;
-  transition: opacity 200ms;
+  transition: opacity 200ms ease;
 }
 
 .gauge-zone.is-near {
@@ -404,10 +499,12 @@ button:disabled {
 
 .gauge-labels {
   fill: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
+/* La aguja recibe su giro desde js/gauge.js en cada cuadro: sin transición
+   propia, para que siga al sonido sin retraso. */
 .gauge-needle {
   transform-box: view-box;
   transform-origin: 160px 166px; /* el pivote (js/gauge.js) */
@@ -417,14 +514,14 @@ button:disabled {
   stroke: var(--state-color);
   stroke-width: 4;
   stroke-linecap: round;
-  transition: stroke 150ms;
+  transition: stroke 150ms ease;
 }
 
 .gauge-pivot {
   fill: var(--state-color);
   stroke: var(--canvas);
   stroke-width: 3;
-  transition: fill 150ms;
+  transition: fill 150ms ease;
 }
 
 .gauge[data-state='none'] .gauge-needle {
@@ -434,7 +531,7 @@ button:disabled {
 /* Nota */
 
 .note {
-  margin-top: 0.25rem;
+  margin-top: var(--space-1);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -448,7 +545,7 @@ button:disabled {
 .note-octave {
   margin-left: 0.1em;
   color: var(--muted);
-  font-size: clamp(1.75rem, 9vw, 2.4rem);
+  font-size: clamp(var(--text-xl), 9vw, var(--text-2xl));
   font-weight: 700;
 }
 
@@ -458,11 +555,11 @@ button:disabled {
 
 .note-detail {
   display: flex;
-  gap: 0.6em;
-  min-height: 1.5rem;
-  margin: 0.35rem 0 0;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  margin: var(--space-2) 0 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .detail-letter {
@@ -474,26 +571,32 @@ button:disabled {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 1.5rem;
-  margin: 0.9rem 0 0;
+  gap: var(--space-6);
+  margin: var(--space-3) 0 0;
   font-variant-numeric: tabular-nums;
 }
 
 .readout-cents {
-  font-size: 1.35rem;
+  font-size: var(--text-lg);
   font-weight: 700;
+}
+
+/* Sin lectura, los cents no compiten con la nota. */
+.readout-cents.is-empty {
+  color: var(--muted);
+  font-weight: 400;
 }
 
 .readout-hz {
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
 }
 
 .status {
-  min-height: 1.5rem;
-  margin: 0.4rem 0 0;
+  min-height: var(--space-6);
+  margin: var(--space-2) 0 0;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   text-align: center;
   text-wrap: balance;
 }
@@ -513,24 +616,24 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--space-2);
 }
 
 .mic-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-2);
   /* Oculto pero ocupando su lugar, para que la pantalla no salte al activarlo. */
   visibility: hidden;
   color: var(--off);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .mic-indicator::before {
   content: '';
-  width: 0.55rem;
-  height: 0.55rem;
+  width: var(--space-2);
+  height: var(--space-2);
   border-radius: 50%;
   background: var(--off);
 }
@@ -541,14 +644,13 @@ button:disabled {
 
 .mic-button {
   width: 100%;
-  min-height: 3.6rem;
+  min-height: 3.5rem;
   border: 0;
   border-radius: var(--radius-main);
   background: var(--text);
   color: var(--canvas);
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   font-weight: 700;
-  transition: background-color 150ms, color 150ms, box-shadow 150ms;
 }
 
 .mic-button[aria-pressed='true'] {
@@ -566,25 +668,24 @@ button:disabled {
 }
 
 .calibration-button {
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
+  min-height: var(--target);
+  padding: 0 var(--space-3);
   border: 0;
   border-radius: var(--radius-chip);
   background: transparent;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   text-decoration: underline;
   text-decoration-color: var(--edge);
   text-underline-offset: 0.3em;
-  transition: color 150ms;
 }
 
 /* Ventanas (calibración y editor) ----------------------------------------- */
 
 .dialog {
-  width: min(28rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  padding: 1.25rem;
+  width: min(28rem, calc(100% - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  padding: var(--space-5);
   border: 0;
   border-radius: var(--radius-sheet);
   background: var(--surface);
@@ -599,7 +700,7 @@ button:disabled {
 
 .dialog h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   text-wrap: balance;
 }
@@ -607,8 +708,8 @@ button:disabled {
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .dialog-actions .danger-button,
@@ -621,13 +722,13 @@ button:disabled {
 }
 
 .step {
-  height: 2.75rem;
+  height: var(--target);
   border: 0;
   border-radius: var(--radius-control);
   background: var(--raised);
-  font-size: 1.4rem;
+  font-size: var(--text-xl);
   font-weight: 600;
-  transition: background-color 150ms;
+  line-height: 1;
 }
 
 .step:disabled {
@@ -637,9 +738,9 @@ button:disabled {
 /* Editor de afinación */
 
 .editor-hint {
-  margin: 0.4rem 0 1rem;
+  margin: var(--space-2) 0 var(--space-4);
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   text-wrap: pretty;
 }
 
@@ -653,8 +754,8 @@ button:disabled {
   display: grid;
   grid-template-columns: 1fr 3rem 5.5rem 3rem;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -670,51 +771,52 @@ button:disabled {
 }
 
 .editor-note strong {
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
 }
 
 .editor-note small {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 /* Calibración */
 
 .setting {
-  margin: 1.1rem 0 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   border: 0;
 }
 
 .setting legend {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
   padding: 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .stepper {
   display: grid;
   grid-template-columns: 3.25rem 1fr 3.25rem;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .stepper-value {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 0.35rem;
-  font-size: 1.35rem;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .stepper-value input {
   width: 5.5ch;
-  padding: 0.3rem 0.4rem;
+  padding: var(--space-1) var(--space-2);
   border: 0;
   border-radius: var(--radius-chip);
+  /* Los campos van un poco más hundidos que lo que los rodea. */
   background: var(--canvas);
   box-shadow: inset 0 0 0 1px var(--edge);
   text-align: center;
@@ -727,19 +829,19 @@ button:disabled {
 
 .chips {
   display: flex;
-  gap: 0.4rem;
-  margin-top: 0.6rem;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .chips button {
   flex: 1;
-  min-height: 2.5rem;
+  min-width: 0;
+  min-height: var(--target);
   border: 0;
   border-radius: var(--radius-chip);
   background: var(--canvas);
   box-shadow: inset 0 0 0 1px var(--line);
   font-variant-numeric: tabular-nums;
-  transition: background-color 150ms, box-shadow 150ms;
 }
 
 .chips button[aria-pressed='true'] {
@@ -748,54 +850,42 @@ button:disabled {
 }
 
 .setting-hint {
-  margin: 0.5rem 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   text-align: center;
 }
 
 .toggle {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 2.75rem;
-  margin-top: 1rem;
+  gap: var(--space-3);
+  min-height: var(--target);
+  margin-top: var(--space-4);
   cursor: pointer;
 }
 
 .toggle input {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: var(--space-6);
+  height: var(--space-6);
   margin: 0;
 }
 
-/* Movimiento ---------------------------------------------------------------- */
+/* Ventanas: aparecen desde un 96 % de su tamaño, centradas. Con "reducir
+   movimiento" solo se funden, sin escalar. */
 
-@media (prefers-reduced-motion: no-preference) {
-  .mic-indicator::before {
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-
-  /* Abrir una ventana: muestra de dónde aparece lo nuevo. */
-  .dialog[open] {
-    animation: sheet-in 220ms var(--ease-out);
-  }
-
-  .dialog[open]::backdrop {
-    animation: fade-in 220ms ease-out;
-  }
+.dialog[open] {
+  animation: sheet-in 250ms var(--ease-out);
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.3;
-  }
+.dialog[open]::backdrop {
+  animation: fade-in 250ms var(--ease-out);
 }
 
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: scale(0.96);
   }
 }
 
@@ -805,20 +895,43 @@ button:disabled {
   }
 }
 
-/* Pantallas bajas (iPhone SE y similares): todo más compacto. */
+@media (prefers-reduced-motion: no-preference) {
+  .mic-indicator::before {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation-name: fade-in;
+  }
+
+  .mode-switch::before {
+    transition: none;
+  }
+}
+
+/* Pantallas bajas (iPhone SE y similares): todo más compacto, sin bajar
+   de 40 px de alto en lo que se toca. */
 
 @media (max-height: 720px) {
   .mode-switch,
   .instrument-panel {
-    margin-top: 0.6rem;
+    margin-top: var(--space-2);
   }
 
   .mode-switch button {
-    min-height: 2.25rem;
+    min-height: var(--target-compact);
   }
 
   .instrument-panel {
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
 
   .string {
@@ -826,36 +939,38 @@ button:disabled {
   }
 
   .display {
-    padding: 0.25rem 0;
+    padding: var(--space-1) 0;
   }
 
   .gauge {
-    max-width: 15rem;
+    max-width: 14rem;
   }
 
   .note-name {
     font-size: clamp(4rem, 20vw, 5rem);
   }
 
+  .note-detail {
+    margin-top: var(--space-1);
+  }
+
   .readout {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
   }
 
   .status {
-    margin-top: 0.25rem;
+    margin-top: var(--space-1);
   }
 
   .controls {
-    gap: 0.4rem;
+    gap: var(--space-1);
   }
 
   .mic-button {
     min-height: 3.25rem;
   }
-}
 
-/* Sin lectura, los cents no compiten con la nota. */
-.readout-cents.is-empty {
-  color: var(--muted);
-  font-weight: 400;
+  .calibration-button {
+    min-height: var(--target-compact);
+  }
 }
