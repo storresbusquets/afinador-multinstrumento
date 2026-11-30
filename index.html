@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e1014" />
+    <meta name="theme-color" content="#140e0a" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Afinador musical gratuito y sin conexión. El audio se procesa en el dispositivo." />
     <title>Afinador Universal</title>
@@ -14,6 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Afinador" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="js/app.js"></script>
   </head>
@@ -45,28 +46,22 @@
           </label>
           <button id="edit-tuning" class="secondary-button" type="button">Editar</button>
         </div>
-        <div id="strings" class="strings" role="group" aria-label="Cuerdas"></div>
+        <div id="strings" class="strings" role="group" aria-label="Cuerdas" translate="no"></div>
       </section>
 
       <section class="display" aria-label="Lectura del afinador">
-        <div class="note" aria-label="Nota detectada">
+        <!-- Cuadrante dibujado por js/gauge.js; la lectura en texto está debajo. -->
+        <div id="meter" class="gauge" data-state="none"></div>
+
+        <div class="note" translate="no">
           <span id="note-name" class="note-name">–</span><span id="note-octave" class="note-octave"></span>
         </div>
-        <div id="note-letter" class="note-letter"></div>
+        <p id="note-letter" class="note-detail" translate="no"></p>
 
-        <div id="meter" class="meter" data-state="none" role="img" aria-label="Indicador de afinación">
-          <div class="meter-scale"></div>
-          <div class="meter-center"></div>
-          <div class="meter-needle"></div>
-          <div class="meter-labels" aria-hidden="true">
-            <span>−50</span><span>0</span><span>+50</span>
-          </div>
-        </div>
-
-        <div class="readout">
-          <span id="cents">— cents</span>
-          <span id="frequency">— Hz</span>
-        </div>
+        <p class="readout">
+          <span id="cents" class="readout-cents is-empty">—&nbsp;cents</span>
+          <span id="frequency" class="readout-hz">—&nbsp;Hz</span>
+        </p>
 
         <p id="status" class="status" role="status"></p>
       </section>
@@ -75,7 +70,7 @@
         <span class="mic-indicator" aria-hidden="true">Micrófono activo</span>
         <button id="mic-button" class="mic-button" type="button" aria-pressed="false">Activar micrófono</button>
         <button id="calibration-button" class="calibration-button" type="button" aria-haspopup="dialog">
-          Calibración: A4 = <span id="reference">440</span> Hz · ±<span id="tolerance">5</span> cents
+          Calibración: La4&nbsp;=&nbsp;<span id="reference">440</span>&nbsp;Hz, margen&nbsp;±<span id="tolerance">5</span>&nbsp;cents
         </button>
         <noscript><p class="status is-error">El afinador necesita JavaScript.</p></noscript>
       </footer>
@@ -106,11 +101,11 @@
         </fieldset>
 
         <fieldset class="setting">
-          <legend>Tolerancia de afinación</legend>
+          <legend>Margen de afinado</legend>
           <div class="stepper">
-            <button id="tolerance-down" class="step" type="button" aria-label="Menos tolerancia">−</button>
+            <button id="tolerance-down" class="step" type="button" aria-label="Reducir el margen">−</button>
             <output id="tolerance-output" class="stepper-value" aria-live="polite">±5 cents</output>
-            <button id="tolerance-up" class="step" type="button" aria-label="Más tolerancia">+</button>
+            <button id="tolerance-up" class="step" type="button" aria-label="Ampliar el margen">+</button>
           </div>
           <p id="tolerance-hint" class="setting-hint"></p>
         </fieldset>
@@ -132,7 +127,7 @@
       <form method="dialog">
         <h2 id="editor-title">Editar afinación</h2>
         <p class="editor-hint">Sube o baja cada cuerda por semitonos. Se guarda en este dispositivo como «Personalizada».</p>
-        <ol id="editor-strings" class="editor-strings"></ol>
+        <ol id="editor-strings" class="editor-strings" translate="no"></ol>
         <div class="dialog-actions">
           <button id="editor-delete" class="danger-button" value="delete" hidden>Eliminar</button>
           <button class="secondary-button" value="cancel">Cancelar</button>

@@ -9,9 +9,11 @@ import {
   normalizeTolerance,
 } from './settings.js';
 
+const hzFormat = new Intl.NumberFormat('es', { maximumFractionDigits: 1 });
+
 /** 441.5 → "441,5"; 440 → "440". */
 export function formatHz(value) {
-  return String(value).replace('.', ',');
+  return hzFormat.format(value);
 }
 
 /** Multiplica la tolerancia para obtener el límite del color amarillo. */

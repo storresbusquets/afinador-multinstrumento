@@ -2,6 +2,7 @@
 // instrumentos, calibración y pantalla.
 
 import { describeMicrophoneError, isMicrophoneSupported, startMicrophone } from './audio.js';
+import { createGauge } from './gauge.js';
 import { createInstrumentPanel } from './instrument-panel.js';
 import { courseNumber, findTarget } from './instruments.js';
 import { NOTE_NAMES, NOTE_NAMES_ES, midiToFrequency } from './notes.js';
@@ -17,8 +18,13 @@ import { TRACKER_DEFAULTS, createPitchTracker } from './tuner.js';
 const ANALYSIS_INTERVAL_MS = 45;
 // Rango visible de la aguja, en cents a cada lado.
 const METER_RANGE_CENTS = 50;
-// Fracción del camino que recorre la aguja en cada cuadro (suavizado).
-const NEEDLE_EASING = 0.25;
+// Fracción del camino que recorre la aguja en cada cuadro (suavizado). Con
+// "reducir movimiento" activado en el sistema, la aguja salta sin animarse.
+const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+const needleEasing = () => (reduceMotion?.matches ? 1 : 0.25);
+// Números con formato español (coma decimal) y espacio fijo antes de la unidad.
+const hzFormat = new Intl.NumberFormat('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const NBSP = ' ';
 // En modo automático, una nota a más de media octava de toda cuerda no se
 // asigna a ninguna (por ejemplo, un bajo sonando cerca de la guitarra).
 const AUTO_MAX_CENTS = 600;
@@ -49,8 +55,11 @@ const ui = {
   instrumentPanel: $('instrument-panel'),
 };
 
+const gauge = createGauge(ui.meter);
+
 let session = null;
 let lastReading = { status: 'silence', note: null };
+let detailKey = null;
 let lastState = 'none';
 // Nota de referencia sonando: { token, index } o null.
 let reference = null;
@@ -125,9 +134,22 @@ function setStatus(text, { error = false, neutral = false } = {}) {
   ui.status.classList.toggle('is-neutral', neutral);
 }
 
+/** Línea bajo la nota: "Cuerda 6" en gris y "E2" resaltado, sin separadores. */
+function setDetail(label = '', letter = '') {
+  const key = `${label}|${letter}`;
+  if (key === detailKey) return;
+  detailKey = key;
+  const parts = [];
+  if (label) parts.push(Object.assign(document.createElement('span'), { className: 'detail-label', textContent: label }));
+  if (label && letter) parts.push(' ');
+  if (letter) parts.push(Object.assign(document.createElement('span'), { className: 'detail-letter', textContent: letter }));
+  ui.noteLetter.replaceChildren(...parts);
+}
+
 function renderCalibration() {
   setText(ui.reference, formatHz(settings.a4));
   setText(ui.tolerance, String(settings.tolerance));
+  gauge.setZones(settings.tolerance, settings.tolerance * NEAR_FACTOR);
 }
 
 function tuningState(cents) {
@@ -146,7 +168,11 @@ function pitchClassOf(midi) {
 
 function signedCents(cents) {
   const rounded = Math.round(cents);
-  return `${rounded > 0 ? '+' : rounded < 0 ? '−' : ''}${Math.abs(rounded)} cents`;
+  return `${rounded > 0 ? '+' : rounded < 0 ? '−' : ''}${Math.abs(rounded)}${NBSP}cents`;
+}
+
+function formatFrequency(hz) {
+  return `${hzFormat.format(hz)}${NBSP}Hz`;
 }
 
 /**
@@ -161,7 +187,8 @@ function describe(reading) {
   const chromatic = {
     name: note.nameEs,
     octave: note.octave,
-    detail: `${note.name}${note.octave}`,
+    label: '',
+    letter: `${note.name}${note.octave}`,
     cents: note.cents,
     frequency: note.frequency,
     matches: [],
@@ -181,7 +208,8 @@ function describe(reading) {
   return {
     name: NOTE_NAMES_ES[pitchClass],
     octave,
-    detail: `${panel.getCourseWord()} ${numbers} · ${NOTE_NAMES[pitchClass]}${octave}`,
+    label: `${panel.getCourseWord()} ${numbers}`,
+    letter: `${NOTE_NAMES[pitchClass]}${octave}`,
     cents: target.cents,
     frequency: note.frequency,
     matches: target.matches,
@@ -211,9 +239,10 @@ function renderReading(reading) {
   if (!display) {
     setText(ui.noteName, '–');
     setText(ui.noteOctave, '');
-    setText(ui.noteLetter, '');
-    setText(ui.cents, '— cents');
-    setText(ui.frequency, '— Hz');
+    setDetail();
+    setText(ui.cents, `—${NBSP}cents`);
+    ui.cents.classList.add('is-empty');
+    setText(ui.frequency, `—${NBSP}Hz`);
     ui.meter.dataset.state = 'none';
     lastState = 'none';
     panel.highlight([], 'none');
@@ -224,9 +253,10 @@ function renderReading(reading) {
   const state = tuningState(display.cents);
   setText(ui.noteName, display.name);
   setText(ui.noteOctave, String(display.octave));
-  setText(ui.noteLetter, display.detail);
+  setDetail(display.label, display.letter);
   setText(ui.cents, signedCents(display.cents));
-  setText(ui.frequency, `${display.frequency.toFixed(1)} Hz`);
+  ui.cents.classList.remove('is-empty');
+  setText(ui.frequency, formatFrequency(display.frequency));
   ui.meter.dataset.state = state;
   panel.highlight(display.matches, state);
   if (display.outOfRange) {
@@ -244,16 +274,17 @@ function renderReference() {
   const lowest = course.midis[0];
   const pitchClass = pitchClassOf(lowest);
   const octave = Math.floor(lowest / 12) - 1;
-  const notes = course.notes.join(' + ');
+  const notes = course.notes.join(' y ');
   if (session) session.display = null;
 
   ui.app.dataset.held = 'false';
   ui.app.dataset.hasNote = 'true';
   setText(ui.noteName, NOTE_NAMES_ES[pitchClass]);
   setText(ui.noteOctave, String(octave));
-  setText(ui.noteLetter, `${panel.getCourseWord()} ${courseNumber(courses, reference.index)} · ${notes}`);
-  setText(ui.cents, '— cents');
-  setText(ui.frequency, `${midiToFrequency(lowest, settings.a4).toFixed(1)} Hz`);
+  setDetail(`${panel.getCourseWord()} ${courseNumber(courses, reference.index)}`, notes);
+  setText(ui.cents, `—${NBSP}cents`);
+  ui.cents.classList.add('is-empty');
+  setText(ui.frequency, formatFrequency(midiToFrequency(lowest, settings.a4)));
   ui.meter.dataset.state = 'none';
   lastState = 'none';
   panel.highlight([], 'none');
@@ -297,9 +328,8 @@ function cancelReference() {
 function animateNeedle() {
   const cents = session.display?.cents;
   const target = cents === undefined ? 0 : Math.max(-METER_RANGE_CENTS, Math.min(METER_RANGE_CENTS, cents));
-  session.needleCents += (target - session.needleCents) * NEEDLE_EASING;
-  const position = 0.5 + session.needleCents / (2 * METER_RANGE_CENTS);
-  ui.meter.style.setProperty('--needle', position.toFixed(4));
+  session.needleCents += (target - session.needleCents) * needleEasing();
+  gauge.setNeedle(session.needleCents);
 }
 
 function loop(now) {
@@ -398,7 +428,7 @@ function stop() {
   ui.button.setAttribute('aria-pressed', 'false');
   setText(ui.button, 'Activar micrófono');
   renderReading({ status: 'silence', note: null });
-  ui.meter.style.setProperty('--needle', '0.5');
+  gauge.setNeedle(0);
 }
 
 // Modo -----------------------------------------------------------------------

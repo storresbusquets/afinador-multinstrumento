@@ -1,6 +1,6 @@
 {
   "name": "afinador-multinstrumento",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Afinador musical offline para varios instrumentos (PWA)",
   "license": "MIT",

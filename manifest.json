@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0e1014",
-  "theme_color": "#0e1014",
+  "background_color": "#140e0a",
+  "theme_color": "#140e0a",
   "categories": ["music", "utilities"],
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -32,7 +32,9 @@ test('todo archivo de la lista PRECACHE existe', () => {
 
 test('todos los archivos de la app están en PRECACHE', () => {
   const listed = new Set(precacheList().map((url) => url.replace(/^\.\//, '')));
-  const appFiles = ['index.html', 'manifest.json', ...filesIn('js'), ...filesIn('css'), ...filesIn('assets')];
+  // Las licencias (.txt) acompañan a los archivos pero la app no las necesita.
+  const appFiles = ['index.html', 'manifest.json', ...filesIn('js'), ...filesIn('css'), ...filesIn('assets')]
+    .filter((file) => !file.endsWith('.txt'));
   const missing = appFiles.filter((file) => !listed.has(file));
   assert.deepEqual(missing, [], 'faltan en PRECACHE de service-worker.js (y hay que subir VERSION)');
 });

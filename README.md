@@ -81,4 +81,4 @@ Las especificaciones completas están en [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](LICENSE). La tipografía Atkinson Hyperlegible Next se distribuye bajo la [SIL Open Font License 1.1](assets/fonts/OFL.txt).

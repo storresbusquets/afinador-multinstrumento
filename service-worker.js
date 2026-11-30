@@ -5,7 +5,7 @@
 // El navegador solo detecta una versión nueva cuando cambia este archivo; si
 // no se sube, quienes ya la instalaron seguirán usando la anterior.
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const CACHE_PREFIX = 'afinador-';
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 
@@ -18,6 +18,7 @@ const PRECACHE = [
   './css/styles.css',
   './js/app.js',
   './js/audio.js',
+  './js/gauge.js',
   './js/instrument-panel.js',
   './js/instruments.js',
   './js/notes.js',
@@ -28,6 +29,7 @@ const PRECACHE = [
   './js/tuner.js',
   './js/pitch/fft.js',
   './js/pitch/yin.js',
+  './assets/fonts/atkinson-hyperlegible-next-latin.woff2',
   './assets/icons/icon.svg',
   './assets/icons/icon-180.png',
   './assets/icons/icon-192.png',
