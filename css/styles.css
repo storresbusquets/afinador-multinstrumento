@@ -1,0 +1,271 @@
+/* Estilos del prototipo. El diseño definitivo corresponde a la Etapa 3. */
+
+:root {
+  --bg: #0e1014;
+  --surface: #171a20;
+  --text: #eef0f3;
+  --muted: #8a909b;
+  --line: #2a2f38;
+  --off: #ef4b4b;
+  --near: #f2c230;
+  --in-tune: #3ccf6e;
+  --accent: #4c8dff;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Cabecera */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.mode {
+  margin-left: auto;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.mic-indicator {
+  display: inline-flex;
+  /* Oculto pero ocupando su lugar, para que la pantalla no salte al activarlo. */
+  visibility: hidden;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--off);
+  font-size: 0.8rem;
+}
+
+.mic-indicator::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--off);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.app[data-listening='true'] .mic-indicator {
+  visibility: visible;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Lectura principal */
+
+.display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: opacity 0.3s;
+}
+
+.app[data-held='true'] .display {
+  opacity: 0.55;
+}
+
+.note {
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-name {
+  font-size: clamp(5rem, 28vw, 8rem);
+  font-weight: 700;
+}
+
+.app[data-has-note='false'] .note-name {
+  color: var(--line);
+}
+
+.note-octave {
+  margin-left: 0.15em;
+  color: var(--muted);
+  font-size: clamp(1.75rem, 9vw, 2.75rem);
+  font-weight: 600;
+}
+
+.note-letter {
+  min-height: 1.5rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Indicador de aguja */
+
+.meter {
+  --needle: 0.5;
+  --color: var(--muted);
+  position: relative;
+  width: 100%;
+  height: 5.5rem;
+  margin-top: 1rem;
+}
+
+.meter[data-state='off'] {
+  --color: var(--off);
+}
+.meter[data-state='near'] {
+  --color: var(--near);
+}
+.meter[data-state='in-tune'] {
+  --color: var(--in-tune);
+}
+
+.meter-scale {
+  position: absolute;
+  inset: 1rem 0 1.75rem;
+  /* Una marca cada 10 cents. */
+  background: repeating-linear-gradient(
+      to right,
+      var(--line) 0 2px,
+      transparent 2px calc(10% - 0.2px)
+    )
+    0 50% / calc(100% + 2px) 60% no-repeat;
+}
+
+.meter-center {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 1.25rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--muted);
+}
+
+.meter-needle {
+  position: absolute;
+  top: 0;
+  bottom: 1.5rem;
+  left: calc(var(--needle) * 100%);
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--color);
+  box-shadow: 0 0 12px var(--color);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.meter[data-state='none'] .meter-needle {
+  opacity: 0.25;
+  box-shadow: none;
+}
+
+.meter-labels {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.meter[data-state='in-tune'] ~ .status {
+  color: var(--in-tune);
+  font-weight: 600;
+}
+
+.status.is-error {
+  color: var(--off);
+}
+
+/* Controles */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mic-button {
+  width: 100%;
+  min-height: 3.75rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mic-button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--off);
+  box-shadow: inset 0 0 0 2px var(--off);
+}
+
+.mic-button:disabled {
+  opacity: 0.6;
+}
+
+.mic-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.reference {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

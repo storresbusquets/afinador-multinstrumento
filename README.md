@@ -4,7 +4,7 @@ Afinador musical gratuito, liviano y que funciona sin conexión, pensado para us
 
 Sin publicidad, sin registro, sin suscripciones y sin servidores: el audio del micrófono se procesa íntegramente en el dispositivo y nunca se envía a ningún lado.
 
-> **Estado:** en desarrollo temprano (Etapa 1: prototipo de afinador cromático).
+> **Estado:** prototipo de afinador cromático funcionando (Etapa 1). Pruébalo en https://storresbusquets.github.io/afinador-multinstrumento/
 
 ## Funcionalidades previstas
 
