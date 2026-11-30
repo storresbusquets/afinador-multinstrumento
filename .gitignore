@@ -1,0 +1,20 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node (solo si se usan herramientas de desarrollo)
+node_modules/
+
+# Grabaciones de prueba locales
+test-audio/
+*.wav
+*.mp3
+
+# Archivos locales de Claude Code
+.claude/settings.local.json
