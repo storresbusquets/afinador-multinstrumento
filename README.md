@@ -1,4 +1,4 @@
-# Afinador Universal
+# Argentuner
 
 Afinador musical gratuito, liviano y que funciona sin conexión, pensado para usarse desde el navegador del celular (Android e iOS) e instalarse como aplicación (PWA).
 

@@ -5,7 +5,7 @@
 // El navegador solo detecta una versión nueva cuando cambia este archivo; si
 // no se sube, quienes ya la instalaron seguirán usando la anterior.
 
-const VERSION = '0.7.0';
+const VERSION = '0.8.0';
 const CACHE_PREFIX = 'afinador-';
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`;
 

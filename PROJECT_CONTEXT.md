@@ -1,4 +1,7 @@
 # Afinador Universal
+
+> **Nombre de la app:** Argentuner (antes «Afinador Universal»).
+
 ## Documento de contexto y especificaciones del proyecto
 
 **Tipo de proyecto:** Aplicación web progresiva (PWA)  
