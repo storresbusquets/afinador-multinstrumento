@@ -30,7 +30,8 @@ Las especificaciones completas del proyecto están en `PROJECT_CONTEXT.md`. Lée
 
 Basado en las skills frontend-design (Anthropic), Web Interface Guidelines (Vercel), Impeccable, interface-design, las de Emil Kowalski, taste-skill y UI/UX Pro Max. Al tocar la interfaz:
 
-- El color vivo (rojo, ámbar, verde) se reserva para el estado de afinación. Para todo lo demás, usar los tokens de `css/styles.css` (ébano, hueso, gris). No agregar colores sueltos.
+- Paleta: Twilight Indigo (#1d3461) y un azul noche más oscuro de fondo, Steel Azure (#1f487e) para lo elegido, Cerulean (#247ba0) para el botón principal y Strawberry Red (#fb3640) para "lejos" y "detener". Rojo, ámbar y verde indican el estado de afinación. Usar siempre los tokens de `css/styles.css`; no agregar colores sueltos.
+- Cerulean no alcanza 4,5:1 con texto chico ni 3:1 como borde sobre la superficie: para selección y foco usar `--accent-soft`; para textos en rojo, `--off-text`.
 - Contraste mínimo: 4,5:1 para el texto y 3:1 para bordes de controles e indicadores.
 - Tipografía única: Atkinson Hyperlegible Next, guardada en `assets/fonts/` (licencia OFL). No cargar fuentes de otros sitios.
 - No unir datos con "·" ni con "—". Usar espacio o elementos separados.

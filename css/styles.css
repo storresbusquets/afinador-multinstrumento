@@ -1,10 +1,10 @@
 /*
  * Afinador Universal: diseño de la Etapa 3.
  *
- * Concepto: el cuadrante de un afinador analógico sobre ébano. Los colores
- * vienen del instrumento (ébano del diapasón, hueso de la cejuela) y el
- * color vivo se reserva para lo único que importa: el estado de afinación
- * (rojo lejos, ámbar cerca, verde afinado). Todo lo demás queda sobrio.
+ * Concepto: el cuadrante de un afinador analógico sobre azul noche. Paleta
+ * Twilight Indigo / Steel Azure / Cerulean / Strawberry Red: azules para la
+ * estructura y la acción principal, y rojo, ámbar y verde para el estado de
+ * afinación (lejos, cerca, afinado).
  *
  * Sistema: espaciado en múltiplos de 4 px, tipografía en escala 1,25 con
  * mínimo de 13 px, áreas táctiles de 44 px y profundidad solo con bordes y
@@ -22,17 +22,21 @@
 }
 
 :root {
-  /* Paleta (contrastes verificados: texto ≥ 7,6:1, estados ≥ 5,6:1). */
-  --canvas: oklch(0.17 0.012 55); /* ébano */
-  --surface: oklch(0.215 0.014 55);
-  --raised: oklch(0.27 0.016 55);
-  --line: oklch(0.34 0.016 60);
-  --edge: oklch(0.53 0.02 65); /* bordes de controles: ≥ 3:1 sobre fondo y superficie */
-  --text: oklch(0.95 0.012 85); /* hueso */
-  --muted: oklch(0.74 0.02 75);
-  --off: oklch(0.68 0.17 28);
-  --near: oklch(0.84 0.14 85);
-  --in-tune: oklch(0.79 0.17 150);
+  /* Paleta. Contrastes verificados: texto ≥ 6:1 sobre fondo y superficie,
+     bordes de controles y estados ≥ 3:1. */
+  --canvas: #13254a; /* Twilight Indigo, más oscuro */
+  --surface: #1d3461; /* Twilight Indigo */
+  --raised: #1f487e; /* Steel Azure: lo elegido */
+  --line: #2c4672;
+  --edge: #6f8bb3; /* bordes de controles: ≥ 3,5:1 */
+  --text: #f3f6fb;
+  --muted: #a9b8cf;
+  --accent: #247ba0; /* Cerulean: botón principal (texto grande, ≥ 3:1) */
+  --accent-soft: #5bb6dc; /* Cerulean claro: selección y foco (≥ 5:1) */
+  --off: #fb3640; /* Strawberry Red: lejos de la nota, detener */
+  --off-text: #ff7a80; /* Strawberry Red claro, para textos (≥ 4,8:1) */
+  --near: #ffc857;
+  --in-tune: #3ddc84;
 
   /* Espaciado (múltiplos de 4 px). */
   --space-1: 0.25rem; /* 4 */
@@ -54,10 +58,10 @@
   --target-compact: 2.5rem; /* 40: mínimo en pantallas bajas */
 
   /* Radios según jerarquía: hojas > botón principal > controles > fichas. */
-  --radius-sheet: 18px;
-  --radius-main: 14px;
-  --radius-control: 10px;
-  --radius-chip: 8px;
+  --radius-sheet: 22px;
+  --radius-main: 16px;
+  --radius-control: 12px;
+  --radius-chip: 10px;
 
   --font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Curvas: salida para lo que aparece o responde; ida y vuelta para lo
@@ -66,7 +70,7 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   color-scheme: dark;
-  accent-color: var(--text);
+  accent-color: var(--accent-soft);
 }
 
 * {
@@ -117,7 +121,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 3px solid var(--text);
+  outline: 3px solid var(--accent-soft);
   outline-offset: 2px;
 }
 
@@ -218,7 +222,7 @@ button:disabled {
 
 .danger-button {
   background: transparent;
-  color: var(--off);
+  color: var(--off-text);
 }
 
 .text-button {
@@ -237,7 +241,10 @@ button:disabled {
     background: var(--raised);
   }
   .primary-button:hover {
-    background: oklch(1 0 0);
+    background: #ffffff;
+  }
+  .mic-button:not([aria-pressed='true']):hover {
+    background: #2b8cb5;
   }
   .text-button:hover,
   .calibration-button:hover,
@@ -397,7 +404,7 @@ button:disabled {
 
 .string[aria-pressed='true'] {
   background: var(--raised);
-  box-shadow: inset 0 0 0 2px var(--text);
+  box-shadow: inset 0 0 0 2px var(--accent-soft);
   color: var(--text);
 }
 
@@ -460,12 +467,12 @@ button:disabled {
   stroke-linecap: round;
 }
 
+/* Zonas apagadas: línea fina de color pleno (la transparencia sobre el arco
+   azul las volvía de un tono barroso). Se engrosan al encenderse. */
 .gauge-zone {
   fill: none;
-  stroke-width: 7;
+  stroke-width: 3;
   stroke-linecap: round;
-  opacity: 0.35;
-  transition: opacity 200ms ease;
 }
 
 .gauge-zone.is-near {
@@ -479,7 +486,7 @@ button:disabled {
 /* La zona en la que está la nota se enciende: el momento de "afinado". */
 .gauge[data-state='near'] .gauge-zone.is-near,
 .gauge[data-state='in-tune'] .gauge-zone.is-in-tune {
-  opacity: 1;
+  stroke-width: 7;
 }
 
 .gauge-tick {
@@ -607,7 +614,7 @@ button:disabled {
 }
 
 .status.is-error {
-  color: var(--off);
+  color: var(--off-text);
 }
 
 /* Controles ----------------------------------------------------------------- */
@@ -625,7 +632,7 @@ button:disabled {
   gap: var(--space-2);
   /* Oculto pero ocupando su lugar, para que la pantalla no salte al activarlo. */
   visibility: hidden;
-  color: var(--off);
+  color: var(--off-text);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -647,15 +654,15 @@ button:disabled {
   min-height: 3.5rem;
   border: 0;
   border-radius: var(--radius-main);
-  background: var(--text);
-  color: var(--canvas);
+  background: var(--accent);
+  color: #ffffff;
   font-size: var(--text-lg);
   font-weight: 700;
 }
 
 .mic-button[aria-pressed='true'] {
   background: var(--surface);
-  color: var(--off);
+  color: var(--off-text);
   box-shadow: inset 0 0 0 2px var(--off);
 }
 
@@ -695,7 +702,7 @@ button:disabled {
 }
 
 .dialog::backdrop {
-  background: oklch(0.1 0.01 55 / 0.7);
+  background: rgb(8 16 36 / 0.7);
 }
 
 .dialog h2 {
@@ -845,7 +852,7 @@ button:disabled {
 }
 
 .chips button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 2px var(--text);
+  box-shadow: inset 0 0 0 2px var(--accent-soft);
   font-weight: 700;
 }
 
