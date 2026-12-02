@@ -23,8 +23,11 @@ Las especificaciones completas del proyecto están en `PROJECT_CONTEXT.md`. Lée
 ## Pruebas
 
 - Pruebas con el test runner integrado de Node, sin dependencias: `node --test`.
-- El detector se prueba con señales sintéticas (senoidales, ondas con armónicos, fundamental débil, ruido, silencio) para las notas de todos los instrumentos soportados, de E2 (82,41 Hz) a E5 (659,26 Hz) como mínimo.
-- Antes de dar por terminado un cambio, correr `node --test` y verificar que pasa.
+- El detector se prueba con señales sintéticas (senoidales, ondas con armónicos, fundamental débil, ruido, silencio) para todas las cuerdas de todos los instrumentos, del Si0 del bajo (30,87 Hz) al Mi5 (659,26 Hz).
+- Pruebas en el navegador (Chrome sin ventana, audio WAV como micrófono): `node tools/e2e/run.mjs`, o solo algunas: `cromatico`, `instrumentos`, `calibracion`, `pwa`. El arnés compartido está en `tools/e2e/harness.mjs`.
+- En esas pruebas, no usar esperas fijas para la app: `app.open()` y `app.reload()` esperan a que la app termine de iniciarse, y `app.listen()` a que el micrófono dé una nota.
+- Antes de dar por terminado un cambio, correr `node --test`. Si el cambio toca la interfaz, el audio o el Service Worker, correr también `node tools/e2e/run.mjs`.
+- Los íconos PNG se generan desde `assets/icons/icon.svg` con `node tools/generate-icons.mjs`.
 
 ## Diseño (Etapa 3)
 

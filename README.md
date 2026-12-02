@@ -68,6 +68,27 @@ La lógica de detección se prueba con señales sintéticas usando el test runne
 node --test
 ```
 
+### Pruebas en el navegador
+
+Abren la app en Google Chrome sin ventana, con archivos de audio que hacen de micrófono, y comprueban lo que se ve en pantalla: modo cromático, modo instrumento, calibración, nota de referencia, tamaños táctiles en un iPhone SE y funcionamiento sin conexión. Necesitan Node 22 o superior y Chrome instalado (si no lo encuentra, indicar su ruta en la variable `CHROME_PATH`):
+
+```sh
+node tools/e2e/run.mjs                     # todas (unos 4 minutos)
+node tools/e2e/run.mjs cromatico pwa       # solo algunas: cromatico, instrumentos, calibracion, pwa
+```
+
+Las capturas quedan en la carpeta temporal del sistema, en `argentuner-e2e`.
+
+### Íconos
+
+Los PNG de `assets/icons/` se generan a partir de `assets/icons/icon.svg`. Si cambia el logo:
+
+```sh
+node tools/generate-icons.mjs
+```
+
+y después subir `VERSION` en `service-worker.js`.
+
 ## Privacidad
 
 - El micrófono se activa solo cuando el usuario lo pide.

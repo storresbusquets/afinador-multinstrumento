@@ -2,11 +2,16 @@
   "name": "afinador-multinstrumento",
   "version": "0.8.0",
   "private": true,
-  "description": "Afinador musical offline para varios instrumentos (PWA)",
+  "description": "Argentuner: afinador musical offline para varios instrumentos (PWA)",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
+    "test:e2e": "node tools/e2e/run.mjs",
+    "icons": "node tools/generate-icons.mjs",
     "start": "python -m http.server 8000"
   }
 }
